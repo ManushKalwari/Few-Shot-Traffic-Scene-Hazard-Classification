@@ -21,7 +21,9 @@ You will have to explore more advanced methods than those typically taught in an
 **This assignment should be done in groups of 2-3 members**. Please list the names and UNIs of the group members below:
 
 - **〈Student 1 FULL NAME〉** **〈Student 1 UNI〉**
-- Etc.
+- **Triyasha Ghosh Dastidar** **tg2936**
+- **Hailin Liang** **hl3793**
+- **Manush Kalwari** **mmk2266**
 
 ## <span style="color:red"><strong>TODO:</strong></span> (Re)naming of Repository
 
