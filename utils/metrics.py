@@ -25,7 +25,20 @@ def compute_balanced_accuracy(preds, labels):
     # --------------------------- YOUR IMPLEMENTATION HERE ---------------------------- #
     #####################################################################################
 
-    raise Exception('utils.metrics.compute_balanced_accuracy not implemented!') # delete me
+    num_classes = labels.shape[1]
+    
+    # Iterate over each class
+    for class_idx in range(num_classes):
+        # Get predictions and true labels for the current class
+        class_preds = preds[:, class_idx]
+        class_labels = labels[:, class_idx]
+        
+        # Compute balanced accuracy for this class
+        class_accuracy = balanced_accuracy_score(class_labels, class_preds, adjusted=False)
+        accuracies.append(class_accuracy)
+    
+    # Compute mean balanced accuracy across all classes
+    mean_balanced_accuracy = np.mean(accuracies)
 
     #####################################################################################
     # --------------------------- END YOUR IMPLEMENTATION ----------------------------- #
