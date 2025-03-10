@@ -1,7 +1,8 @@
 import json
 from os import listdir
 from os.path import isfile, join
-
+import numpy as np
+import os
 
 
 def load_image_data(image_dir):
@@ -22,8 +23,16 @@ def load_image_data(image_dir):
     #####################################################################################
     # --------------------------- YOUR IMPLEMENTATION HERE ---------------------------- #
     #####################################################################################
+    # check if the image dir is a valid path 
+    try:
+        if os.path.exists(image_dir):
+            filename = os.listdir(image_dir)
+            filenames_no_ext = [f.replace(".jpg", "") for f in filename]
+            all_image_files.append(filenames_no_ext)
+            
+    except NotADirectoryError:
+        raise NotADirectoryError("Your image directory is invalid. Please check again!")
 
-    raise Exception('utils.data.load_image_data not implemented!') # delete me
 
     #####################################################################################
     # --------------------------- END YOUR IMPLEMENTATION ----------------------------- #
@@ -52,15 +61,27 @@ def load_labels_and_classes(label_dir, classes_dir):
     #####################################################################################
     # --------------------------- YOUR IMPLEMENTATION HERE ---------------------------- #
     #####################################################################################
-
-    raise Exception('utils.data.load_labels_and_classes not implemented!') # delete me
+    if os.path.exists(label_dir) and os.path.exists(classes_dir):
+        try:
+            with open(label_dir, 'r') as file:
+                labels = json.load(file) # load json file
+                
+            with open(classes_dir, 'r') as file: 
+                classes = json.load(file) # load json file
+                
+        except FileNotFoundError:
+            raise FileNotFoundError
+        
+        except Exception as e:
+            print("Unexpected error:", e)
+            
+    else:
+        print(f"Input path for label or classes are not found! Check again!")
 
     #####################################################################################
     # --------------------------- END YOUR IMPLEMENTATION ----------------------------- #
     #####################################################################################
     
-    
-
     return labels, classes
 
 
@@ -82,9 +103,19 @@ def split_images_into_train_test(all_image_files, labels):
     #####################################################################################
     # --------------------------- YOUR IMPLEMENTATION HERE ---------------------------- #
     #####################################################################################
-
-    raise Exception('utils.data.split_images_into_train_test not implemented!') # delete me
-
+    labeled_filenames = list(labels.keys())
+    
+    for filename in all_image_files: # iter thru filename
+        for i in filename: # this is just how the data format 
+            if i in labeled_filenames:
+                train_images.append(i)
+                
+            else: # unlabeled 
+                test_images.append(i)
+                
+    # print len
+    # print(len(train_images))
+    # print(len(test_images))
     #####################################################################################
     # --------------------------- END YOUR IMPLEMENTATION ----------------------------- #
     #####################################################################################
@@ -139,8 +170,19 @@ def convert_labels_to_multi_hot_encoding(labels, classes):
     #####################################################################################
     # --------------------------- YOUR IMPLEMENTATION HERE ---------------------------- #
     #####################################################################################
-
-    raise Exception('utils.data.convert_labels_to_multi_hot_encoding not implemented!') # delete me
+    # initiate an empty array with the size num_smaples * num_classes 
+    labels_multi_hot = np.zeros((num_samples, num_classes))
+    
+    # convert dict keys to a list 
+    filenames = list(labels.keys())
+    
+    print(labels_multi_hot.shape)
+    
+    for i, filename in enumerate(filenames):
+        for classid in labels[filename]['labels']:
+            labels_multi_hot[i, classid] = 1
+    
+    
 
     #####################################################################################
     # --------------------------- END YOUR IMPLEMENTATION ----------------------------- #
