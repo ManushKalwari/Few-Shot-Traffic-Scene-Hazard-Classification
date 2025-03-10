@@ -23,7 +23,7 @@ You will have to explore more advanced methods than those typically taught in an
 - **〈Student 1 FULL NAME〉** **〈Student 1 UNI〉**
 - **Triyasha Ghosh Dastidar** **tg2936**
 - **Hailin Liang** **hl3793**
-- **Manush Kalwari** **mmk2266**
+- **Manush Mahendra Kalwari** **mmk2266**
 
 ## <span style="color:red"><strong>TODO:</strong></span> (Re)naming of Repository
 
