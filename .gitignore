@@ -14,9 +14,11 @@ __pycache__/
 *.bmp
 *.tiff
 
-# ignore labels and model
+# ignore labels and model and the rest
 *.json
 *.pth
+*.csv
+*.txt
 
 # Ignore the images directory
 images/
