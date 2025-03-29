@@ -1,6 +1,6 @@
 import numpy as np
 from sklearn.metrics import balanced_accuracy_score
-
+import torch
 
 
 def compute_balanced_accuracy(preds, labels):
@@ -8,7 +8,7 @@ def compute_balanced_accuracy(preds, labels):
     Compute the mean balanced accuracy over all classes.
         1) Iterate over each class present and compute the balanced accuracy over all samples using balanced_accuracy_score(...)
         2) Compute the mean score over all classes
-    
+    s
     When using balanced_accuracy_score(), keep adjusted=False
         
     args:
