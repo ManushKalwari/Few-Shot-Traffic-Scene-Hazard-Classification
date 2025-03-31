@@ -129,28 +129,6 @@ def split_images_into_train_test(all_image_files, labels):
 
     return train_images, test_images
 
-
-def load_image(image_directory, image_filename):
-    """
-    Load a given image.
-    
-    args: 
-        root_dir: String of image directory.
-        image_filename: String of image filename to be loaded.
-    returns:
-        image_source: Numpy array representation of the image
-        img_fn: String of the image filename without .jpg.
-    """
-    
-    img_path = f'{image_directory}/{image_filename}.jpg'
-    image_source = cv2.imread(img_path)
-    image_source = cv2.cvtColor(image_source, cv2.COLOR_BGR2RGB)[300:, 760:, :]
-    
-    img_fn = image_filename.split('.')[0]
-    
-    return image_source, img_fn
-
-
 def convert_labels_to_multi_hot_encoding(labels, classes):
     """
     Convert a dict of image_filname: {img_nr, class_labels} to multi-hot encoding array
@@ -196,16 +174,3 @@ def convert_labels_to_multi_hot_encoding(labels, classes):
 
     
     return labels_multi_hot
-            
-            
-def sort_labels(labels):
-    """
-    Convert to dict items and sort by image_nr
-    """
-    
-    sorted_dict = dict(sorted(
-        labels.items(), 
-        key=lambda x: x[1]['image_nr']
-    ))
-    
-    return sorted_dict
