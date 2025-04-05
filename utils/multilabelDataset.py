@@ -45,3 +45,34 @@ class MultiLabelDataset(torch.utils.data.Dataset):
             img = self.transform(img)
             
         return img, torch.tensor(label_vector)
+    
+
+
+# Custom dataset class for test images (no labels)
+class TestDataset(torch.utils.data.Dataset):
+    def __init__(self, img_dir, img_names, transform=None):
+        """
+        Args:
+        - img_dir (str): contains the path to directory containing images.
+        - img_names (list): List of image names to be processed (test images).
+        - transform (callable, optional): Optional transform to be applied on an image.
+        """
+        self.img_dir = img_dir
+        self.img_names = img_names
+        self.transform = transform
+
+    def __len__(self):
+        return len(self.img_names)
+
+    def __getitem__(self, idx):
+        img_name = self.img_names[idx]
+        img_path = os.path.join(self.img_dir, img_name + '.jpg')  # Assuming .jpg format
+
+        # Load image, using PIL
+        img = Image.open(img_path).convert('RGB')
+
+        # Apply transformations
+        if self.transform:
+            img = self.transform(img)
+
+        return img, img_name  # Return image and the image name
